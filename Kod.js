@@ -10,15 +10,8 @@
  */
 function BCMATCH(value, pattern, caseSensitive) {
   if (Array.isArray(value)) {
-    // Open-ended ranges like B2:B contain trailing empty rows: leave those blank
-    var last = -1;
-    value.forEach(function (row, i) {
-      if (row.some(function (v) { return v !== '' && v != null; })) last = i;
-    });
-    return value.map(function (row, i) {
-      return row.map(function (v) {
-        return i > last ? '' : BCMATCH(v, pattern, caseSensitive);
-      });
+    return value.map(function (row) {
+      return row.map(function (v) { return BCMATCH(v, pattern, caseSensitive); });
     });
   }
   if (Array.isArray(pattern)) pattern = pattern[0][0];
